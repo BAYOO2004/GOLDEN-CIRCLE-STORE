@@ -6,8 +6,9 @@ export interface Product {
   stock: number;
   image_urls: string[];
   is_active: boolean;
-  ingredients?: string;
+  features?: string;
   benefits?: string;
+  usage?: string;
   category?: string;
 }
 

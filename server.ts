@@ -10,6 +10,25 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
+// URL Normalization Middleware for Vercel Serverless routing robust fallback
+app.use((req, res, next) => {
+  const originalUrl = req.url;
+  const urlPath = originalUrl.split("?")[0];
+
+  // Case 1: Vercel passes the path containing 'api/index.ts'
+  if (urlPath.includes("api/index.ts")) {
+    req.url = originalUrl.replace(/.*api\/index\.ts\/?/, "/api/");
+    console.log(`[Route Rewrite] Normalized api/index.ts to: ${req.url}`);
+  }
+  // Case 2: Vercel stripped '/api' from the path, so e.g. '/api/products' becomes '/products'
+  else if (!urlPath.startsWith("/api")) {
+    req.url = "/api" + (originalUrl.startsWith("/") ? "" : "/") + originalUrl;
+    console.log(`[Route Rewrite] Added /api prefix: ${req.url}`);
+  }
+
+  next();
+});
+
 // Path to persistent data storage (fallback to /tmp on serverless environments like Vercel)
 const isVercel = !!(process.env.VERCEL || process.env.NOW_BUILDER || process.env.AWS_LAMBDA_FUNCTION_VERSION);
 const DB_DIR = isVercel ? "/tmp" : path.join(process.cwd(), "data");
@@ -24,8 +43,9 @@ interface Product {
   stock: number;
   image_urls: string[];
   is_active: boolean;
-  ingredients?: string;
+  features?: string;
   benefits?: string;
+  usage?: string;
   category?: string;
 }
 
@@ -77,8 +97,9 @@ const initialDb: DatabaseSchema = {
         "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop"
       ],
       is_active: true,
-      ingredients: "Ricin noir bio, Argan bio, Jojoba bio, Huile essentielle de romarin a cineole, Vitamine E, Coco.",
+      features: "Ricin noir bio, Argan bio, Jojoba bio, Huile essentielle de romarin a cineole, Vitamine E, Coco.",
       benefits: "Acceleres la pousse, stoppe la chute des cheveux, augmente la densite capillaire, fortifie le bulbe.",
+      usage: "Appliquez quelques gouttes sur le cuir chevelu 2 a 3 fois par semaine, massez doucement pour faire penetrer.",
       category: "Huiles"
     },
     {
@@ -93,8 +114,9 @@ const initialDb: DatabaseSchema = {
         "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop"
       ],
       is_active: true,
-      ingredients: "Base lavante douce sans sulfate, Huile de ricin noir, Proteines de soie, Aloe vera, Provitamine B5.",
+      features: "Base lavante douce sans sulfate, Huile de ricin noir, Proteines de soie, Aloe vera, Provitamine B5.",
       benefits: "Nettoie delicatement, renforce la fibre capillaire, previent la casse, stimule le cuir chevelu.",
+      usage: "Appliquez sur cheveux mouilles, massez doucement le cuir chevelu puis rincez abondamment.",
       category: "Shampoings"
     },
     {
@@ -108,8 +130,9 @@ const initialDb: DatabaseSchema = {
         "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=800&auto=format&fit=crop"
       ],
       is_active: true,
-      ingredients: "Beurre de karite brut, Huile de coco bio, Huile de jojoba, Keratine vegetale, Extrait de romarin.",
+      features: "Beurre de karite brut, Huile de coco bio, Huile de jojoba, Keratine vegetale, Extrait de romarin.",
       benefits: "Repare les pointes fourchues, hydrate en profondeur, redefinits les boucles, facilite le demelage.",
+      usage: "Apres le shampoing, appliquez genereusement sur les longueurs et pointes. Laissez poser 5 a 10 minutes puis rincez.",
       category: "Soins"
     },
     {
@@ -124,8 +147,9 @@ const initialDb: DatabaseSchema = {
         "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=800&auto=format&fit=crop"
       ],
       is_active: true,
-      ingredients: "3 Modes de massage (Relaxant, Actif, Thérapeutique), 15 Niveaux d'intensité, Batterie rechargeable USB 1200mAh.",
+      features: "3 Modes de massage (Relaxant, Actif, Thérapeutique), 15 Niveaux d'intensité, Batterie rechargeable USB 1200mAh.",
       benefits: "Élimine la raideur cervicale, stimule la circulation sanguine, réduit le stress et les céphalées, ultra-léger et portable.",
+      usage: "Positionnez le masseur autour de votre cou et allumez-le. Reglez l'intensite et laissez agir pendant 15 minutes.",
       category: "Bien-être"
     },
     {
@@ -139,8 +163,9 @@ const initialDb: DatabaseSchema = {
         "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=800&auto=format&fit=crop"
       ],
       is_active: true,
-      ingredients: "Vibrations 24kHz, 4 Modes (Peeling, Ion+, Ion-, EMS Lifting), Spatule en acier inoxydable médical, Rechargeable USB.",
+      features: "Vibrations 24kHz, 4 Modes (Peeling, Ion+, Ion-, EMS Lifting), Spatule en acier inoxydable médical, Rechargeable USB.",
       benefits: "Élimine les points noirs et peaux mortes, resserre les pores, lifte et raffermit les contours du visage, décuple l'efficacité des soins.",
+      usage: "Humidifiez votre peau avant d'utiliser la spatule de bas en haut pour le peeling. Utilisez avec vos serums pour la penetration.",
       category: "Beauté Tech"
     },
     {
@@ -154,8 +179,9 @@ const initialDb: DatabaseSchema = {
         "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=800&auto=format&fit=crop"
       ],
       is_active: true,
-      ingredients: "Moteur 22000 RPM, Batterie rechargeable USB 2000mAh, Capacité 380ml, Plastique de qualité alimentaire sans BPA.",
+      features: "Moteur 22000 RPM, Batterie rechargeable USB 2000mAh, Capacité 380ml, Plastique de qualité alimentaire sans BPA.",
       benefits: "Smoothies frais en 40s n'importe où, nettoyage automatique rapide, ultra-sécurisé avec arrêt automatique.",
+      usage: "Ajoutez vos fruits coupes et du liquide, puis lancez le bouton. Secouez doucement pour un mixage optimal.",
       category: "Maison & Cuisine"
     }
   ],
@@ -257,14 +283,18 @@ const initialDb: DatabaseSchema = {
 
 // Initialize DB file
 function readDb(): DatabaseSchema {
-  if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialDb, null, 2));
-    return initialDb;
-  }
   try {
+    if (!fs.existsSync(DB_DIR)) {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(DB_FILE)) {
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(initialDb, null, 2));
+      } catch (writeErr) {
+        console.error("⚠️ Failed to write initialDb fallback:", writeErr);
+      }
+      return initialDb;
+    }
     const data = fs.readFileSync(DB_FILE, "utf-8");
     const db = JSON.parse(data);
     if (!db.orders || db.orders.length === 0) {
@@ -414,20 +444,45 @@ function readDb(): DatabaseSchema {
           created_at: "2026-07-09T08:30:00.000Z"
         }
       ];
-      fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
+      } catch (writeErr) {
+        console.error("⚠️ Failed to write orders fallback to DB_FILE:", writeErr);
+      }
+    }
+    if (db.products && Array.isArray(db.products)) {
+      db.products = db.products.map((p: any) => {
+        if (p.ingredients && !p.features) {
+          p.features = p.ingredients;
+        }
+        if (p.ingredients && !p.usage) {
+          if (p.id === "golden-circle-oil") p.usage = "Appliquez quelques gouttes sur le cuir chevelu 2 a 3 fois par semaine, massez doucement pour faire penetrer.";
+          else if (p.id === "golden-circle-shampoo") p.usage = "Appliquez sur cheveux mouilles, massez doucement le cuir chevelu puis rincez abondamment.";
+          else if (p.id === "golden-circle-mask") p.usage = "Apres le shampoing, appliquez genereusement sur les longueurs et pointes. Laissez poser 5 a 10 minutes puis rincez.";
+          else if (p.id === "smart-neck-massager") p.usage = "Positionnez le masseur autour de votre cou et allumez-le. Reglez l'intensite et laissez agir pendant 15 minutes.";
+          else if (p.id === "ultrasonic-skin-scrubber") p.usage = "Humidifiez votre peau avant d'utiliser la spatule de bas en haut pour le peeling. Utilisez avec vos serums pour la penetration.";
+          else if (p.id === "electric-juice-blender") p.usage = "Ajoutez vos fruits coupes et du liquide, puis lancez le bouton. Secouez doucement pour un mixage optimal.";
+          else p.usage = "Suivre les instructions d'utilisation fournies sur l'emballage du produit.";
+        }
+        return p;
+      });
     }
     return db;
   } catch (error) {
-    console.error("Error reading database file, resetting to initial:", error);
+    console.error("⚠️ Error reading database file, returning initialDb:", error);
     return initialDb;
   }
 }
 
 function writeDb(data: DatabaseSchema) {
-  if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DB_DIR)) {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    }
+    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+  } catch (error) {
+    console.error("⚠️ Error writing database file:", error);
   }
-  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 }
 
 // ==========================================
@@ -436,12 +491,25 @@ function writeDb(data: DatabaseSchema) {
 const SUPABASE_URL = process.env.SUPABASE_URL || "";
 const SUPABASE_KEY = process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
+const isUrlValid = (url: string) => {
+  return url && url.startsWith("http") && url !== "undefined" && url !== "null";
+};
+
+const isKeyValid = (key: string) => {
+  return key && key.length > 10 && key !== "undefined" && key !== "null";
+};
+
 let supabase: any = null;
-if (SUPABASE_URL && SUPABASE_KEY) {
-  supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-  console.log("🟢 SUPABASE : Client initialisé avec succès !");
+if (isUrlValid(SUPABASE_URL) && isKeyValid(SUPABASE_KEY)) {
+  try {
+    supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    console.log("🟢 SUPABASE : Client initialisé avec succès !");
+  } catch (err) {
+    console.error("❌ SUPABASE : Échec d'initialisation du client :", err);
+    supabase = null;
+  }
 } else {
-  console.log("🟡 SUPABASE : Variables d'environnement absentes (SUPABASE_URL et SUPABASE_KEY non configurés). Le serveur fonctionnera en mode local sécurisé avec db.json.");
+  console.log("🟡 SUPABASE : Variables d'environnement absentes ou invalides. Le serveur fonctionnera en mode local sécurisé avec db.json.");
 }
 
 // Automatic Seeding of Products and Variants if Supabase is connected but empty
@@ -457,18 +525,27 @@ async function seedSupabaseIfEmpty() {
     if (!existingProds || existingProds.length === 0) {
       console.log("📢 SUPABASE : Table des produits vide. Migration du catalogue initial en cours...");
       
-      const productsData = initialDb.products.map(p => ({
-        id: p.id,
-        name: p.name,
-        description: p.description,
-        price_xof: p.price_xof,
-        stock: p.stock,
-        image_urls: p.image_urls,
-        is_active: p.is_active,
-        ingredients: p.ingredients,
-        benefits: p.benefits,
-        category: p.category
-      }));
+      const productsData = initialDb.products.map(p => {
+        const productPayload: any = {
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          price_xof: p.price_xof,
+          stock: p.stock,
+          image_urls: p.image_urls,
+          is_active: p.is_active,
+          benefits: p.benefits,
+          category: p.category
+        };
+        if (p.features) {
+          productPayload.features = p.features;
+          productPayload.ingredients = p.features; // Backward compatibility fallback
+        }
+        if (p.usage) {
+          productPayload.usage = p.usage;
+        }
+        return productPayload;
+      });
 
       const { error: pErr } = await supabase.from("products").insert(productsData);
       if (pErr) {
@@ -554,7 +631,7 @@ async function saveProductsAndVariantsToSupabase(products: Product[], variants: 
     try {
       // Upsert products
       for (const p of products) {
-        const { error } = await supabase.from("products").upsert({
+        const productPayload: any = {
           id: p.id,
           name: p.name,
           description: p.description,
@@ -562,10 +639,17 @@ async function saveProductsAndVariantsToSupabase(products: Product[], variants: 
           stock: p.stock,
           image_urls: p.image_urls,
           is_active: p.is_active,
-          ingredients: p.ingredients,
           benefits: p.benefits,
           category: p.category
-        });
+        };
+        if (p.features) {
+          productPayload.features = p.features;
+          productPayload.ingredients = p.features; // Backward compatibility fallback
+        }
+        if (p.usage) {
+          productPayload.usage = p.usage;
+        }
+        const { error } = await supabase.from("products").upsert(productPayload);
         if (error) console.error(`❌ SUPABASE : Erreur d'upsert produit ${p.id} :`, error.message);
       }
       // Upsert variants
