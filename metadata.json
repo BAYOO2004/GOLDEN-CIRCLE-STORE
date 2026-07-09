@@ -1,0 +1,6 @@
+{
+  "name": "Golden Circle Store",
+  "description": "E-commerce premium de produits capillaires au Bénin avec prise de commande par WhatsApp et gestion de stock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
