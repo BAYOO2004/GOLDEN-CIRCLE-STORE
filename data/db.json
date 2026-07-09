@@ -1,0 +1,439 @@
+{
+  "products": [
+    {
+      "id": "golden-circle-oil",
+      "name": "Golden Circle Hair Growth Oil",
+      "description": "Notre huile de croissance capillaire biologique d'exception. Une formule riche et nourrissante qui active la microcirculation du cuir chevelu, stimule la pousse des cheveux et ralentit la chute dès les premières semaines.",
+      "price_xof": 15000,
+      "stock": 44,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop"
+      ],
+      "is_active": true,
+      "ingredients": "Ricin noir bio, Argan bio, Jojoba bio, Huile essentielle de romarin a cineole, Vitamine E, Coco.",
+      "benefits": "Acceleres la pousse, stoppe la chute des cheveux, augmente la densite capillaire, fortifie le bulbe.",
+      "category": "Huiles"
+    },
+    {
+      "id": "golden-circle-shampoo",
+      "name": "Shampoing Fortifiant au Ricin",
+      "description": "Un shampoing doux et stimulant formule pour nettoyer en profondeur tout en apportant les nutriments essentiels au cuir chevelu. Il renforce la fibre des la racine.",
+      "price_xof": 12000,
+      "stock": 35,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop"
+      ],
+      "is_active": true,
+      "ingredients": "Base lavante douce sans sulfate, Huile de ricin noir, Proteines de soie, Aloe vera, Provitamine B5.",
+      "benefits": "Nettoie delicatement, renforce la fibre capillaire, previent la casse, stimule le cuir chevelu.",
+      "category": "Shampoings"
+    },
+    {
+      "id": "golden-circle-mask",
+      "name": "Masque Soin Regenerant Intense",
+      "description": "Un masque ultra-riche concu pour reparer les cheveux abimes, secs ou cassants. Sa formule penetre au coeur de la fibre pour une nutrition intense et durable.",
+      "price_xof": 18000,
+      "stock": 40,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=800&auto=format&fit=crop"
+      ],
+      "is_active": true,
+      "ingredients": "Beurre de karite brut, Huile de coco bio, Huile de jojoba, Keratine vegetale, Extrait de romarin.",
+      "benefits": "Repare les pointes fourchues, hydrate en profondeur, redefinits les boucles, facilite le demelage.",
+      "category": "Soins"
+    },
+    {
+      "id": "smart-neck-massager",
+      "name": "Masseur Cervical Intelligent Pulse & Heat",
+      "description": "Soulagez instantanément vos tensions cervicales et vos migraines de fatigue. Grâce à la technologie d'impulsions électromagnétiques basse fréquence (TENS) et de thérapie par chaleur constante à 42°C, ce masseur ergonomique et sans fil détend vos muscles en profondeur en seulement 15 minutes par jour.",
+      "price_xof": 24500,
+      "stock": 18,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1519824145371-296894a0daa9?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=800&auto=format&fit=crop"
+      ],
+      "is_active": true,
+      "ingredients": "3 Modes de massage (Relaxant, Actif, Thérapeutique), 15 Niveaux d'intensité, Batterie rechargeable USB 1200mAh.",
+      "benefits": "Élimine la raideur cervicale, stimule la circulation sanguine, réduit le stress et les céphalées, ultra-léger et portable.",
+      "category": "Bien-être"
+    },
+    {
+      "id": "ultrasonic-skin-scrubber",
+      "name": "Épurateur de Peau Ultrasonique Peeling Ionique",
+      "description": "Offrez-vous un soin visage digne d'un institut de beauté à la maison. Cet appareil utilise des vibrations ultrasoniques de haute fréquence (24 000 Hz) pour exfolier en profondeur, éliminer les points noirs, l'excès de sébum et purifier les pores sans agresser la peau. Le mode ionique favorise une absorption maximale de vos sérums et crèmes.",
+      "price_xof": 19500,
+      "stock": 25,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=800&auto=format&fit=crop"
+      ],
+      "is_active": true,
+      "ingredients": "Vibrations 24kHz, 4 Modes (Peeling, Ion+, Ion-, EMS Lifting), Spatule en acier inoxydable médical, Rechargeable USB.",
+      "benefits": "Élimine les points noirs et peaux mortes, resserre les pores, lifte et raffermit les contours du visage, décuple l'efficacité des soins.",
+      "category": "Beauté Tech"
+    },
+    {
+      "id": "electric-juice-blender",
+      "name": "Mini Blender Portable Ultra-Puissant USB",
+      "description": "Préparez vos smoothies frais, milkshakes et jus de fruits protéinés où que vous soyez. Avec ses 6 lames en acier inoxydable ultra-tranchantes et son moteur puissant, il mixe les fruits et même les glaçons en moins de 40 secondes. Rechargeable par USB, compact et facile à nettoyer.",
+      "price_xof": 14500,
+      "stock": 32,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1578643463396-0997cb5328c1?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=800&auto=format&fit=crop"
+      ],
+      "is_active": true,
+      "ingredients": "Moteur 22000 RPM, Batterie rechargeable USB 2000mAh, Capacité 380ml, Plastique de qualité alimentaire sans BPA.",
+      "benefits": "Smoothies frais en 40s n'importe où, nettoyage automatique rapide, ultra-sécurisé avec arrêt automatique.",
+      "category": "Maison & Cuisine"
+    }
+  ],
+  "variants": [
+    {
+      "id": "v-1",
+      "product_id": "golden-circle-oil",
+      "label": "1 Flacon d'huile (Standard - 100ml)",
+      "price_xof": 15000,
+      "stock": 44
+    },
+    {
+      "id": "v-2",
+      "product_id": "golden-circle-oil",
+      "label": "Pack Duo Huiles (2 Flacons + Brosse Scalp Massante)",
+      "price_xof": 27000,
+      "stock": 20
+    },
+    {
+      "id": "v-3",
+      "product_id": "golden-circle-oil",
+      "label": "Cure Intensive Huiles 3 Mois (3 Flacons + Brosse Scalp + Livraison)",
+      "price_xof": 38000,
+      "stock": 12
+    },
+    {
+      "id": "v-shampoo-1",
+      "product_id": "golden-circle-shampoo",
+      "label": "1 Flacon de Shampoing (250ml)",
+      "price_xof": 12000,
+      "stock": 35
+    },
+    {
+      "id": "v-shampoo-2",
+      "product_id": "golden-circle-shampoo",
+      "label": "Pack Shampoing Duo (2 Flacons)",
+      "price_xof": 21000,
+      "stock": 15
+    },
+    {
+      "id": "v-mask-1",
+      "product_id": "golden-circle-mask",
+      "label": "1 Pot de Masque Soin (300ml)",
+      "price_xof": 18000,
+      "stock": 40
+    },
+    {
+      "id": "v-mask-2",
+      "product_id": "golden-circle-mask",
+      "label": "Combo Masque & Huile (Soin Complet)",
+      "price_xof": 30000,
+      "stock": 15
+    },
+    {
+      "id": "v-massager-1",
+      "product_id": "smart-neck-massager",
+      "label": "1 Masseur Cervical Intelligent Premium",
+      "price_xof": 24500,
+      "stock": 18
+    },
+    {
+      "id": "v-massager-2",
+      "product_id": "smart-neck-massager",
+      "label": "Pack Duo Couple (2 Masseurs Cervicaux + 2 Câbles de Recharge Offerts)",
+      "price_xof": 44000,
+      "stock": 8
+    },
+    {
+      "id": "v-scrubber-1",
+      "product_id": "ultrasonic-skin-scrubber",
+      "label": "1 Épurateur de Peau Ultrasonique",
+      "price_xof": 19500,
+      "stock": 25
+    },
+    {
+      "id": "v-scrubber-2",
+      "product_id": "ultrasonic-skin-scrubber",
+      "label": "Pack Duo Beauté Éclat (2 Épurateurs + 2 Bandeaux de Soin Visage Offerts)",
+      "price_xof": 34000,
+      "stock": 12
+    },
+    {
+      "id": "v-blender-1",
+      "product_id": "electric-juice-blender",
+      "label": "1 Mini Blender Portable USB",
+      "price_xof": 14500,
+      "stock": 32
+    },
+    {
+      "id": "v-blender-2",
+      "product_id": "electric-juice-blender",
+      "label": "Pack Duo Famille (2 Mini Blenders - Couleurs Assorties)",
+      "price_xof": 26000,
+      "stock": 15
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_j6q8s9t2m",
+      "customer_name": "Chantal S.",
+      "customer_phone": "+229 97 12 34 56",
+      "city": "Cotonou",
+      "neighborhood": "Fidjrossè",
+      "address_details": "Près de la plage, villa blanche",
+      "status": "livrée",
+      "total_xof": 38000,
+      "items": [
+        {
+          "variant_id": "v-3",
+          "label": "Cure Intensive 3 Mois (3 Flacons + Brosse Scalp + Livraison Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 38000
+        }
+      ],
+      "created_at": "2026-06-05T14:30:00.000Z"
+    },
+    {
+      "id": "ord_a7u1w2x3y",
+      "customer_name": "Marielle T.",
+      "customer_phone": "+229 96 11 22 33",
+      "city": "Abomey-Calavi",
+      "neighborhood": "Zogbadjè",
+      "address_details": "Derrière le campus UAC",
+      "status": "livrée",
+      "total_xof": 27000,
+      "items": [
+        {
+          "variant_id": "v-2",
+          "label": "Pack Duo (2 Flacons + Brosse Scalp Massante Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 27000
+        }
+      ],
+      "created_at": "2026-06-12T10:15:00.000Z"
+    },
+    {
+      "id": "ord_b8v2y3z4a",
+      "customer_name": "Arnaud K.",
+      "customer_phone": "+229 90 44 55 66",
+      "city": "Porto-Novo",
+      "neighborhood": "Ouando",
+      "address_details": "Face à la pharmacie",
+      "status": "livrée",
+      "total_xof": 15000,
+      "items": [
+        {
+          "variant_id": "v-1",
+          "label": "1 Flacon (Standard - 100ml)",
+          "quantity": 1,
+          "unit_price_xof": 15000
+        }
+      ],
+      "created_at": "2026-06-19T18:45:00.000Z"
+    },
+    {
+      "id": "ord_c9w3z4a5b",
+      "customer_name": "Fidèle B.",
+      "customer_phone": "+229 95 22 33 44",
+      "city": "Cotonou",
+      "neighborhood": "Haie Vive",
+      "address_details": "Rue des restaurants, appartement 3B",
+      "status": "livrée",
+      "total_xof": 38000,
+      "items": [
+        {
+          "variant_id": "v-3",
+          "label": "Cure Intensive 3 Mois (3 Flacons + Brosse Scalp + Livraison Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 38000
+        }
+      ],
+      "created_at": "2026-06-23T11:00:00.000Z"
+    },
+    {
+      "id": "ord_d0x4a5b6c",
+      "customer_name": "Gisèle A.",
+      "customer_phone": "+229 97 88 99 00",
+      "city": "Ouidah",
+      "neighborhood": "Kpasse",
+      "address_details": "Près de la forêt sacrée",
+      "status": "expédiée",
+      "total_xof": 15000,
+      "items": [
+        {
+          "variant_id": "v-1",
+          "label": "1 Flacon (Standard - 100ml)",
+          "quantity": 1,
+          "unit_price_xof": 15000
+        }
+      ],
+      "created_at": "2026-06-25T09:20:00.000Z"
+    },
+    {
+      "id": "ord_e1y5b6c7d",
+      "customer_name": "Moussa H.",
+      "customer_phone": "+229 91 00 11 22",
+      "city": "Parakou",
+      "neighborhood": "Ladji Farani",
+      "address_details": "A côté du grand marché",
+      "status": "confirmée",
+      "total_xof": 54000,
+      "items": [
+        {
+          "variant_id": "v-2",
+          "label": "Pack Duo (2 Flacons + Brosse Scalp Massante Offerte)",
+          "quantity": 2,
+          "unit_price_xof": 27000
+        }
+      ],
+      "created_at": "2026-06-30T16:30:00.000Z"
+    },
+    {
+      "id": "ord_f2z6c7d8e",
+      "customer_name": "Idris S.",
+      "customer_phone": "+229 97 11 22 33",
+      "city": "Bohicon",
+      "neighborhood": "Sogba",
+      "address_details": "Maison jaune face à la gare",
+      "status": "livrée",
+      "total_xof": 38000,
+      "items": [
+        {
+          "variant_id": "v-3",
+          "label": "Cure Intensive 3 Mois (3 Flacons + Brosse Scalp + Livraison Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 38000
+        }
+      ],
+      "created_at": "2026-07-02T15:10:00.000Z"
+    },
+    {
+      "id": "ord_g3a7d8e9f",
+      "customer_name": "Clarisse N.",
+      "customer_phone": "+229 96 44 33 22",
+      "city": "Cotonou",
+      "neighborhood": "Akpakpa",
+      "address_details": "Immeuble en face de la BOA",
+      "status": "nouvelle",
+      "total_xof": 27000,
+      "items": [
+        {
+          "variant_id": "v-2",
+          "label": "Pack Duo (2 Flacons + Brosse Scalp Massante Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 27000
+        }
+      ],
+      "created_at": "2026-07-04T12:00:00.000Z"
+    },
+    {
+      "id": "ord_h4b8e9f0a",
+      "customer_name": "Sylvestre Z.",
+      "customer_phone": "+229 97 55 44 33",
+      "city": "Abomey-Calavi",
+      "neighborhood": "Tankpè",
+      "address_details": "Maison d'angle à côté de la citerne",
+      "status": "nouvelle",
+      "total_xof": 15000,
+      "items": [
+        {
+          "variant_id": "v-1",
+          "label": "1 Flacon (Standard - 100ml)",
+          "quantity": 1,
+          "unit_price_xof": 15000
+        }
+      ],
+      "created_at": "2026-07-06T08:45:00.000Z"
+    },
+    {
+      "id": "ord_i5c9f0a1b",
+      "customer_name": "Evelyne V.",
+      "customer_phone": "+229 95 33 22 11",
+      "city": "Cotonou",
+      "neighborhood": "Saint Michel",
+      "address_details": "Près du hall des arts",
+      "status": "nouvelle",
+      "total_xof": 38000,
+      "items": [
+        {
+          "variant_id": "v-3",
+          "label": "Cure Intensive 3 Mois (3 Flacons + Brosse Scalp + Livraison Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 38000
+        }
+      ],
+      "created_at": "2026-07-07T14:50:00.000Z"
+    },
+    {
+      "id": "ord_j6d0a1b2c",
+      "customer_name": "Athanase L.",
+      "customer_phone": "+229 96 77 88 99",
+      "city": "Porto-Novo",
+      "neighborhood": "Tokpota",
+      "address_details": "Villa verte à côté du collège",
+      "status": "annulée",
+      "total_xof": 15000,
+      "items": [
+        {
+          "variant_id": "v-1",
+          "label": "1 Flacon (Standard - 100ml)",
+          "quantity": 1,
+          "unit_price_xof": 15000
+        }
+      ],
+      "created_at": "2026-07-08T17:15:00.000Z"
+    },
+    {
+      "id": "ord_k7e1b2c3d",
+      "customer_name": "Bernice O.",
+      "customer_phone": "+229 94 11 22 33",
+      "city": "Cotonou",
+      "neighborhood": "Gbégamey",
+      "address_details": "Près de l'Eneam, portail noir",
+      "status": "nouvelle",
+      "total_xof": 38000,
+      "items": [
+        {
+          "variant_id": "v-3",
+          "label": "Cure Intensive 3 Mois (3 Flacons + Brosse Scalp + Livraison Offerte)",
+          "quantity": 1,
+          "unit_price_xof": 38000
+        }
+      ],
+      "created_at": "2026-07-09T08:30:00.000Z"
+    },
+    {
+      "id": "ord_kiqhmgjpl",
+      "customer_name": "OG Stories",
+      "customer_phone": "+229 013490866",
+      "city": "Cotonou",
+      "neighborhood": "UUUU",
+      "address_details": "HHUUYY",
+      "status": "nouvelle",
+      "total_xof": 15000,
+      "items": [
+        {
+          "variant_id": "v-1",
+          "label": "1 Flacon d'huile (Standard - 100ml)",
+          "quantity": 1,
+          "unit_price_xof": 15000
+        }
+      ],
+      "created_at": "2026-07-09T19:00:45.885Z"
+    }
+  ]
+}

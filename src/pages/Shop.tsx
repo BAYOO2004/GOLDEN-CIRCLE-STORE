@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Filter, Search, ArrowRight, BookOpen, Layers, CheckCircle2 } from "lucide-react";
+import { Filter as FilterIcon, Search as SearchIcon, ArrowRight as ArrowRightIcon, BookOpen as BookOpenIcon } from "lucide-react";
 import { Product, Variant } from "../types";
 
 interface ShopProps {
@@ -12,7 +12,15 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
   const [selectedCategory, setSelectedCategory] = useState<string>("Tous");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const categories = ["Tous", "Huiles", "Shampoings", "Soins"];
+  // Extract categories dynamically from actual products to support everything in the boutique
+  const [categories, setCategories] = useState<string[]>(["Tous"]);
+
+  useEffect(() => {
+    if (products.length > 0) {
+      const uniqueCategories = Array.from(new Set(products.map((p) => p.category).filter(Boolean)));
+      setCategories(["Tous", ...uniqueCategories]);
+    }
+  }, [products]);
 
   // Filter products by both category and search query
   const filteredProducts = products.filter((p) => {
@@ -31,14 +39,14 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
   }, []);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="shop-container">
       {/* Page Header */}
-      <div className="text-left space-y-2 mb-10 border-b border-neon-violet-100/60 pb-6">
+      <div className="text-left space-y-2 mb-10 border-b border-neon-violet-100/60 dark:border-neon-violet-900/40 pb-6">
         <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1e0024] dark:text-[#FAF6F0] tracking-tight">
           La Boutique Golden Circle
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Découvrez notre gamme complète de soins capillaires biologiques d'exception, formulés avec amour au Bénin.
+          Découvrez notre sélection exclusive d'innovations d'exception, de soins d'institut et d'équipements de bien-être pour embellir et faciliter votre quotidien au Bénin.
         </p>
       </div>
 
@@ -48,19 +56,20 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
           {/* Search Bar */}
           <div className="bg-white dark:bg-neon-violet-950/20 p-5 rounded-2xl border border-neon-violet-100 dark:border-neon-violet-900/40 shadow-sm text-left">
             <h3 className="text-xs font-bold text-neon-violet-900 dark:text-neon-violet-300 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-              <Search size={14} />
+              <SearchIcon size={14} />
               Recherche
             </h3>
             <div className="relative">
               <input
                 type="text"
-                placeholder="Rechercher un soin..."
+                placeholder="Rechercher un produit..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3 py-2 pl-9 rounded-xl text-xs border border-neon-violet-150 dark:border-neon-violet-850 bg-white dark:bg-[#1e0024] text-[#1e0024] dark:text-[#FAF6F0] focus:ring-2 focus:ring-neon-violet-500 focus:outline-none shadow-sm transition-all"
+                id="shop-search-input"
               />
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
-                <Search size={12} />
+                <SearchIcon size={12} />
               </span>
             </div>
           </div>
@@ -68,7 +77,7 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
           {/* Categories Sidebar */}
           <div className="bg-white dark:bg-neon-violet-950/20 p-5 rounded-2xl border border-neon-violet-100 dark:border-neon-violet-900/40 shadow-sm text-left">
             <h3 className="text-xs font-bold text-neon-violet-900 dark:text-neon-violet-300 uppercase tracking-widest mb-4 flex items-center gap-1.5">
-              <Filter size={14} />
+              <FilterIcon size={14} />
               Catégories
             </h3>
 
@@ -83,11 +92,12 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       selectedCategory === cat
                         ? "bg-[#1e0024] dark:bg-neon-violet-800 text-white shadow-md scale-[1.02]"
                         : "text-slate-600 dark:text-slate-300 hover:bg-neon-violet-50 dark:hover:bg-neon-violet-900/30"
                     }`}
+                    id={`cat-btn-desktop-${cat}`}
                   >
                     <span>{cat}</span>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
@@ -108,11 +118,12 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     selectedCategory === cat
                       ? "bg-[#1e0024] dark:bg-neon-violet-800 text-white shadow-sm"
                       : "bg-slate-50 dark:bg-neon-violet-900/20 text-slate-600 dark:text-slate-300 border border-slate-100 dark:border-neon-violet-900/30"
                   }`}
+                  id={`cat-btn-mobile-${cat}`}
                 >
                   {cat}
                 </button>
@@ -157,7 +168,8 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
                       onSelectProduct(p);
                       onNavigate("product-detail");
                     }}
-                    className="group relative flex flex-col justify-between bg-white dark:bg-neon-violet-950/25 p-5 rounded-3xl border border-neon-violet-100/85 dark:border-neon-violet-900/40 shadow-sm hover:border-neon-violet-300 dark:hover:border-neon-violet-800 hover:scale-[1.02] hover:shadow-md transition-all duration-300 cursor-pointer text-left"
+                    className="group relative flex flex-col justify-between bg-white dark:bg-neon-violet-950/25 p-5 rounded-3xl border border-neon-violet-100/85 dark:border-neon-violet-900/40 shadow-sm hover:border-neon-violet-300 dark:hover:border-neon-violet-800 hover:scale-[1.03] hover:shadow-lg transition-all duration-300 cursor-pointer text-left"
+                    id={`shop-card-${p.id}`}
                   >
                     <div className="space-y-4">
                       {/* Image Frame */}
@@ -166,21 +178,21 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
                           src={p.image_urls[0]}
                           alt={p.name}
                           loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                          className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-550 ease-out"
                           referrerPolicy="no-referrer"
                         />
                         
                         {/* Hover Overlay Spec Drawer */}
-                        <div className="absolute inset-0 bg-[#1e0024]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div className="absolute inset-0 bg-[#1e0024]/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
                           <div className="bg-[#1e0024] border border-neon-violet-500/50 p-3.5 rounded-xl max-w-xs shadow-2xl text-white transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                             <p className="text-[9px] uppercase font-bold text-neon-violet-400 tracking-widest mb-1.5 flex items-center gap-1">
-                              <BookOpen size={10} /> Bienfaits & Ingrédients
+                              <BookOpenIcon size={10} /> Atouts & Spécifications
                             </p>
                             <p className="text-[10px] leading-relaxed mb-1">
-                              <strong className="text-neon-violet-200">Ingrédients : </strong> {p.ingredients || "Ricin noir bio, argan, romarin, vitamine E."}
+                              <strong className="text-neon-violet-200">Détails : </strong> {p.ingredients || "Sélection rigoureuse Golden Circle."}
                             </p>
                             <p className="text-[10px] leading-relaxed">
-                              <strong className="text-neon-violet-200">Bienfaits : </strong> {p.benefits || "Active la pousse, stoppe la chute, densifie."}
+                              <strong className="text-neon-violet-200">Bienfaits : </strong> {p.benefits || "Qualité premium certifiée."}
                             </p>
                           </div>
                         </div>
@@ -211,7 +223,7 @@ export default function Shop({ products, onSelectProduct, onNavigate }: ShopProp
                     <div className="pt-4 flex items-center justify-between border-t border-neon-violet-50 dark:border-neon-violet-900/10 mt-4 text-xs font-semibold">
                       <span className="text-neon-violet-600 dark:text-neon-violet-400 text-[11px] group-hover:underline flex items-center gap-1">
                         Découvrir & Commander
-                        <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                        <ArrowRightIcon size={12} className="group-hover:translate-x-1 transition-transform" />
                       </span>
                       <span className="text-slate-400 dark:text-slate-500 text-[10px] font-mono">
                         {p.stock} dispo

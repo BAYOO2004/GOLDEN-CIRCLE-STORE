@@ -111,6 +111,52 @@ const initialDb: DatabaseSchema = {
       ingredients: "Beurre de karite brut, Huile de coco bio, Huile de jojoba, Keratine vegetale, Extrait de romarin.",
       benefits: "Repare les pointes fourchues, hydrate en profondeur, redefinits les boucles, facilite le demelage.",
       category: "Soins"
+    },
+    {
+      id: "smart-neck-massager",
+      name: "Masseur Cervical Intelligent Pulse & Heat",
+      description: "Soulagez instantanément vos tensions cervicales et vos migraines de fatigue. Grâce à la technologie d'impulsions électromagnétiques basse fréquence (TENS) et de thérapie par chaleur constante à 42°C, ce masseur ergonomique et sans fil détend vos muscles en profondeur en seulement 15 minutes par jour.",
+      price_xof: 24500,
+      stock: 18,
+      image_urls: [
+        "https://images.unsplash.com/photo-1519824145371-296894a0daa9?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=800&auto=format&fit=crop"
+      ],
+      is_active: true,
+      ingredients: "3 Modes de massage (Relaxant, Actif, Thérapeutique), 15 Niveaux d'intensité, Batterie rechargeable USB 1200mAh.",
+      benefits: "Élimine la raideur cervicale, stimule la circulation sanguine, réduit le stress et les céphalées, ultra-léger et portable.",
+      category: "Bien-être"
+    },
+    {
+      id: "ultrasonic-skin-scrubber",
+      name: "Épurateur de Peau Ultrasonique Peeling Ionique",
+      description: "Offrez-vous un soin visage digne d'un institut de beauté à la maison. Cet appareil utilise des vibrations ultrasoniques de haute fréquence (24 000 Hz) pour exfolier en profondeur, éliminer les points noirs, l'excès de sébum et purifier les pores sans agresser la peau. Le mode ionique favorise une absorption maximale de vos sérums et crèmes.",
+      price_xof: 19500,
+      stock: 25,
+      image_urls: [
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=800&auto=format&fit=crop"
+      ],
+      is_active: true,
+      ingredients: "Vibrations 24kHz, 4 Modes (Peeling, Ion+, Ion-, EMS Lifting), Spatule en acier inoxydable médical, Rechargeable USB.",
+      benefits: "Élimine les points noirs et peaux mortes, resserre les pores, lifte et raffermit les contours du visage, décuple l'efficacité des soins.",
+      category: "Beauté Tech"
+    },
+    {
+      id: "electric-juice-blender",
+      name: "Mini Blender Portable Ultra-Puissant USB",
+      description: "Préparez vos smoothies frais, milkshakes et jus de fruits protéinés où que vous soyez. Avec ses 6 lames en acier inoxydable ultra-tranchantes et son moteur puissant, il mixe les fruits et même les glaçons en moins de 40 secondes. Rechargeable par USB, compact et facile à nettoyer.",
+      price_xof: 14500,
+      stock: 32,
+      image_urls: [
+        "https://images.unsplash.com/photo-1578643463396-0997cb5328c1?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=800&auto=format&fit=crop"
+      ],
+      is_active: true,
+      ingredients: "Moteur 22000 RPM, Batterie rechargeable USB 2000mAh, Capacité 380ml, Plastique de qualité alimentaire sans BPA.",
+      benefits: "Smoothies frais en 40s n'importe où, nettoyage automatique rapide, ultra-sécurisé avec arrêt automatique.",
+      category: "Maison & Cuisine"
     }
   ],
   variants: [
@@ -161,6 +207,48 @@ const initialDb: DatabaseSchema = {
       product_id: "golden-circle-mask",
       label: "Combo Masque & Huile (Soin Complet)",
       price_xof: 30000,
+      stock: 15
+    },
+    {
+      id: "v-massager-1",
+      product_id: "smart-neck-massager",
+      label: "1 Masseur Cervical Intelligent Premium",
+      price_xof: 24500,
+      stock: 18
+    },
+    {
+      id: "v-massager-2",
+      product_id: "smart-neck-massager",
+      label: "Pack Duo Couple (2 Masseurs Cervicaux + 2 Câbles de Recharge Offerts)",
+      price_xof: 44000,
+      stock: 8
+    },
+    {
+      id: "v-scrubber-1",
+      product_id: "ultrasonic-skin-scrubber",
+      label: "1 Épurateur de Peau Ultrasonique",
+      price_xof: 19500,
+      stock: 25
+    },
+    {
+      id: "v-scrubber-2",
+      product_id: "ultrasonic-skin-scrubber",
+      label: "Pack Duo Beauté Éclat (2 Épurateurs + 2 Bandeaux de Soin Visage Offerts)",
+      price_xof: 34000,
+      stock: 12
+    },
+    {
+      id: "v-blender-1",
+      product_id: "electric-juice-blender",
+      label: "1 Mini Blender Portable USB",
+      price_xof: 14500,
+      stock: 32
+    },
+    {
+      id: "v-blender-2",
+      product_id: "electric-juice-blender",
+      label: "Pack Duo Famille (2 Mini Blenders - Couleurs Assorties)",
+      price_xof: 26000,
       stock: 15
     }
   ],
