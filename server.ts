@@ -10,8 +10,9 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
-// Path to persistent data storage
-const DB_DIR = path.join(process.cwd(), "data");
+// Path to persistent data storage (fallback to /tmp on serverless environments like Vercel)
+const isVercel = !!(process.env.VERCEL || process.env.NOW_BUILDER || process.env.AWS_LAMBDA_FUNCTION_VERSION);
+const DB_DIR = isVercel ? "/tmp" : path.join(process.cwd(), "data");
 const DB_FILE = path.join(DB_DIR, "db.json");
 
 // Define initial data
@@ -837,6 +838,10 @@ async function start() {
   });
 }
 
-start().catch((err) => {
-  console.error("Failed to start server:", err);
-});
+if (!isVercel) {
+  start().catch((err) => {
+    console.error("Failed to start server:", err);
+  });
+}
+
+export default app;

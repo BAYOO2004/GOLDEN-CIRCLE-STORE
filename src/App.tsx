@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Loader, AlertCircle } from "lucide-react";
+import { Loader, AlertCircle, CheckCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { CartProvider } from "./context/CartContext";
+import { CartProvider, useCart } from "./context/CartContext";
 import { Product, Variant } from "./types";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
@@ -17,6 +17,7 @@ import CartDrawer from "./components/cart/CartDrawer";
 import WhatsAppFloatingButton from "./components/common/WhatsAppFloatingButton";
 
 export function MainAppContent() {
+  const { toast } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
   const [allVariants, setAllVariants] = useState<Variant[]>([]);
   const [product, setProduct] = useState<Product | null>(null);
@@ -230,6 +231,29 @@ export function MainAppContent() {
 
       {/* Floating WhatsApp button for customer inquiries */}
       {!showAdminView && <WhatsAppFloatingButton />}
+
+      {/* Global Toast Notification */}
+      <AnimatePresence>
+        {toast.visible && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 350, damping: 25 }}
+            className="fixed top-24 right-6 z-50 max-w-sm w-[calc(100%-3rem)] bg-white dark:bg-[#1e0024] border border-[#7A8B5C]/30 dark:border-neon-violet-800 rounded-2xl shadow-xl p-4 flex items-start gap-3 border-l-4 border-l-[#7A8B5C] text-left"
+          >
+            <div className="p-1.5 bg-[#7A8B5C]/15 text-[#7A8B5C] rounded-full mt-0.5 flex-shrink-0">
+              <CheckCircle size={16} />
+            </div>
+            <div className="flex-1">
+              <h4 className="text-xs font-bold text-neon-violet-950 dark:text-white">Panier Mis à Jour</h4>
+              <p className="text-[11px] text-slate-550 dark:text-slate-400 mt-0.5 leading-relaxed font-medium">
+                {toast.message}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

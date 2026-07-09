@@ -9,6 +9,8 @@ interface CartContextType {
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
+  toast: { message: string; visible: boolean };
+  showToast: (message: string) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -18,6 +20,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const local = localStorage.getItem("golden_circle_cart");
     return local ? JSON.parse(local) : [];
   });
+
+  const [toast, setToast] = useState<{ message: string; visible: boolean }>({
+    message: "",
+    visible: false,
+  });
+
+  const showToast = (message: string) => {
+    setToast({ message, visible: true });
+    
+    // Auto hide after 3 seconds
+    const timer = setTimeout(() => {
+      setToast({ message: "", visible: false });
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  };
 
   useEffect(() => {
     localStorage.setItem("golden_circle_cart", JSON.stringify(cartItems));
@@ -35,6 +53,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prevItems, newItem];
     });
+    
+    showToast(`✨ ${newItem.label} ajouté au panier ! Prenez soin de vos cheveux 🌸`);
   };
 
   const removeFromCart = (variantId: string) => {
@@ -70,6 +90,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         clearCart,
         cartCount,
         cartTotal,
+        toast,
+        showToast,
       }}
     >
       {children}

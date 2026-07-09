@@ -60,6 +60,12 @@ export default function Dashboard({ onLogout }: DashboardProps) {
   const [isSavingCatalog, setIsSavingCatalog] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
 
+  // Order History specific filter states
+  const [historySearch, setHistorySearch] = useState("");
+  const [historyStatusFilter, setHistoryStatusFilter] = useState("toutes");
+  const [historyStartDate, setHistoryStartDate] = useState("");
+  const [historyEndDate, setHistoryEndDate] = useState("");
+
   // Product CRUD states
   const [showAddProduct, setShowAddProduct] = useState(false);
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
@@ -301,7 +307,34 @@ export default function Dashboard({ onLogout }: DashboardProps) {
       o.id.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const handleExportCSV = () => {
+  const historyFilteredOrders = orders.filter((o) => {
+    const searchString = historySearch.toLowerCase();
+    const matchesSearch = !historySearch ||
+      o.customer_name.toLowerCase().includes(searchString) ||
+      o.customer_phone.includes(searchString) ||
+      o.city.toLowerCase().includes(searchString) ||
+      o.id.toLowerCase().includes(searchString);
+
+    const matchesStatus = historyStatusFilter === "toutes" || o.status === historyStatusFilter;
+
+    let matchesDate = true;
+    if (historyStartDate) {
+      const orderDate = new Date(o.created_at);
+      const start = new Date(historyStartDate);
+      start.setHours(0, 0, 0, 0);
+      matchesDate = matchesDate && orderDate >= start;
+    }
+    if (historyEndDate) {
+      const orderDate = new Date(o.created_at);
+      const end = new Date(historyEndDate);
+      end.setHours(23, 59, 59, 999);
+      matchesDate = matchesDate && orderDate <= end;
+    }
+
+    return matchesSearch && matchesStatus && matchesDate;
+  });
+
+  const handleExportCSV = (ordersList: Order[] = orders) => {
     const headers = [
       "ID Commande",
       "Date de creation",
@@ -315,7 +348,7 @@ export default function Dashboard({ onLogout }: DashboardProps) {
       "Statut de la Commande"
     ];
 
-    const rows = orders.map((order) => {
+    const rows = ordersList.map((order) => {
       const dateStr = new Date(order.created_at).toLocaleDateString("fr-FR", {
         day: "numeric",
         month: "numeric",
@@ -980,28 +1013,87 @@ export default function Dashboard({ onLogout }: DashboardProps) {
       {/* TAB CONTENT: HISTORY */}
       {activeTab === "history" && (
         <div className="bg-white rounded-2xl border border-neon-violet-100 shadow-sm p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-neon-violet-100">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-4 border-b border-neon-violet-100">
             <div className="text-left">
               <h3 className="font-serif text-xl font-medium text-[#1e0024]">Historique Complet des Commandes</h3>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                Consultez l'historique complet, filtrez par statut, et suivez le chiffre d'affaires cumulé.
+                Consultez l'historique complet, filtrez par date ou statut, et exportez vos données de vente.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 text-xs w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 text-xs w-full lg:w-auto">
               <button
-                onClick={handleExportCSV}
-                className="flex items-center justify-center gap-1.5 px-4 py-2 bg-neon-violet-600 hover:bg-neon-violet-700 text-white font-bold rounded-xl text-xs shadow-md hover:shadow-neon-violet-500/10 transition-all cursor-pointer"
+                onClick={() => handleExportCSV(historyFilteredOrders)}
+                className="flex items-center justify-center gap-1.5 px-4 py-2 bg-neon-violet-600 hover:bg-neon-violet-700 text-white font-bold rounded-xl text-xs shadow-md hover:shadow-neon-violet-500/10 transition-all cursor-pointer whitespace-nowrap"
               >
                 <Download size={14} />
-                Exporter en CSV
+                Exporter la Sélection ({historyFilteredOrders.length}) en CSV
               </button>
-              <div className="flex items-center justify-between sm:justify-start gap-4">
-                <span className="font-semibold text-slate-500">Chiffre d'Affaires Brut Cumulé :</span>
-                <span className="font-mono font-black text-neon-violet-950 bg-neon-violet-50 px-3 py-1.5 rounded-lg border border-neon-violet-150">
-                  {formatXOF(orders.reduce((acc, o) => o.status !== "annulée" ? acc + o.total_xof : acc, 0))}
-                </span>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-slate-50 border border-slate-100 p-2.5 rounded-xl text-[11px]">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-semibold text-slate-500">Chiffre d'Affaires Brut Cumulé :</span>
+                  <span className="font-mono font-bold text-slate-700">
+                    {formatXOF(orders.reduce((acc, o) => o.status !== "annulée" ? acc + o.total_xof : acc, 0))}
+                  </span>
+                </div>
+                <div className="hidden sm:block text-slate-300">|</div>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-semibold text-neon-violet-950">Sélection Filtrée :</span>
+                  <span className="font-mono font-black text-neon-violet-700 bg-neon-violet-50 px-2 py-0.5 rounded border border-neon-violet-150">
+                    {formatXOF(historyFilteredOrders.reduce((acc, o) => o.status !== "annulée" ? acc + o.total_xof : acc, 0))}
+                  </span>
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Search Input and Date range controls */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FAF6F0]/60 p-4 rounded-xl border border-neon-violet-100/50">
+            {/* Search text */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+              <input
+                type="text"
+                placeholder="Rechercher nom, numéro, ville..."
+                value={historySearch}
+                onChange={(e) => setHistorySearch(e.target.value)}
+                className="w-full pl-8 pr-3 py-2 rounded-lg text-xs border border-neon-violet-250 focus:outline-none focus:ring-1 focus:ring-neon-violet-500 bg-white font-medium"
+              />
+            </div>
+            
+            {/* Start Date */}
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider whitespace-nowrap">Du</span>
+              <input
+                type="date"
+                value={historyStartDate}
+                onChange={(e) => setHistoryStartDate(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-lg text-xs border border-neon-violet-250 focus:outline-none focus:ring-1 focus:ring-neon-violet-500 bg-white font-medium font-mono text-slate-700"
+              />
+            </div>
+
+            {/* End Date */}
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider whitespace-nowrap">Au</span>
+              <input
+                type="date"
+                value={historyEndDate}
+                onChange={(e) => setHistoryEndDate(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-lg text-xs border border-neon-violet-250 focus:outline-none focus:ring-1 focus:ring-neon-violet-500 bg-white font-medium font-mono text-slate-700"
+              />
+            </div>
+
+            {/* Reset Filters button */}
+            <button
+              onClick={() => {
+                setHistorySearch("");
+                setHistoryStartDate("");
+                setHistoryEndDate("");
+                setHistoryStatusFilter("toutes");
+              }}
+              className="px-3 py-2 bg-white text-slate-500 hover:text-slate-800 font-bold border border-slate-200 hover:border-slate-350 rounded-lg text-xs cursor-pointer transition-all flex items-center justify-center gap-1"
+            >
+              Réinitialiser les filtres
+            </button>
           </div>
 
           {/* Status Filter buttons */}
@@ -1013,9 +1105,9 @@ export default function Dashboard({ onLogout }: DashboardProps) {
               return (
                 <button
                   key={status}
-                  onClick={() => setSearchTerm(status === "toutes" ? "" : status)}
+                  onClick={() => setHistoryStatusFilter(status)}
                   className={`px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
-                    (status === "toutes" && searchTerm === "") || searchTerm.toLowerCase() === status
+                    historyStatusFilter === status
                       ? "bg-[#1e0024] border-[#1e0024] text-white shadow-sm"
                       : "bg-white border-slate-200 hover:border-slate-350 text-slate-650"
                   }`}
@@ -1040,14 +1132,14 @@ export default function Dashboard({ onLogout }: DashboardProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-neon-violet-100/50 bg-white">
-                {filteredOrders.length === 0 ? (
+                {historyFilteredOrders.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-5 py-12 text-center text-slate-400 font-medium">
                       Aucune commande ne correspond aux filtres.
                     </td>
                   </tr>
                 ) : (
-                  [...filteredOrders]
+                  [...historyFilteredOrders]
                     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
                     .map((order) => (
                       <tr key={order.id} className="hover:bg-neon-violet-50/20 transition-colors">
